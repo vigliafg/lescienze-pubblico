@@ -14,8 +14,8 @@ anche in forma binaria, a condizione che:
 2. le versioni modificate siano chiaramente indicate come tali;
 3. l'avviso di copyright non venga rimosso.
 
-Il testo della licenza è incluso nei file `license/` distribuiti con
-`innoextract` e ripetuto qui:
+Il testo della licenza è incluso nella cartella `third-party/innoextract/`
+e ripetuto qui:
 
 ```
 Copyright (C) 2011-2020 Daniel Scharrer
@@ -38,7 +38,7 @@ freely, subject to the following restrictions:
 ```
 
 Le build binarie includono anche parti della libreria standard C++ (libstdc++)
-con la relativa licenza, copiata nei file `license/` del pacchetto originale.
+con la relativa licenza, copiata nella cartella `third-party/innoextract/`.
 
 ## Le Scienze
 
