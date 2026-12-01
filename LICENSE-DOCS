@@ -1,0 +1,19 @@
+# Licenza della documentazione
+
+La documentazione di questo repository (`README.md`, `GUIDA-COMPLETA.md`,
+`TECNICA.md`, `PROBLEMI.md`) è distribuita con licenza
+**Creative Commons Attribuzione — Non commerciale — Condividi allo stesso modo 4.0 Internazionale (CC BY-NC-SA 4.0)**.
+
+Testo legale completo:
+
+<https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.it>
+
+In sintesi:
+
+- **Attribuzione**: devi indicare l'autore e la fonte.
+- **Non commerciale**: non puoi usare la documentazione per scopi commerciali.
+- **Condividi allo stesso modo**: se modifichi la documentazione, devi distribuirla con la stessa licenza.
+
+Il codice e i programmi (`lescienze`, `prepara-archivio`, `unifica-iso`) sono distribuiti con licenza MIT, vedi `LICENSE`.
+
+I contenuti dell'archivio (PDF, database, copertine) non sono coperti da questa licenza e non sono distribuiti in questo repository.
