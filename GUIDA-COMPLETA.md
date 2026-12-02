@@ -260,6 +260,23 @@ Da un tablet o da un altro dispositivo della stessa rete:
 http://IP-DEL-COMPUTER:4557
 ```
 
+### HTTPS (consigliato)
+
+Nella stessa cartella metti anche `avvia.sh` (o `avvia.command` /
+`avvia.bat`) e `genera-certificato.sh`, presenti in `bin/<sistema>`:
+
+```bash
+chmod +x avvia.sh genera-certificato.sh
+./genera-certificato.sh
+./avvia.sh
+```
+
+Il launcher rileva `tls/server.crt` e attiva HTTP + HTTPS; apri
+`https://IP-DEL-COMPUTER:4559` e installa `tls/ca.crt` sui dispositivi.
+Serve a scaricare senza le conferme di Chrome e a installare la PWA.
+HTTP resta attivo per l'app Android e le API. Su Windows la generazione
+del certificato richiede OpenSSL (Git for Windows o WSL).
+
 Per fermare il server: `Ctrl+C`.
 
 ## 7. Verifica che i PDF si aprano

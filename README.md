@@ -59,6 +59,24 @@ chmod +x prepara-archivio unifica-iso lescienze
 ./lescienze --db data/library.db --covers copertine --iso LESCIENZE_COMPLETO.iso --host 0.0.0.0 --port 4557
 ```
 
+### HTTPS (facoltativo, consigliato)
+
+Nella cartella del tuo sistema trovi `avvia.sh` (o `avvia.command` /
+`avvia.bat`) e `genera-certificato.sh`. Il launcher attiva HTTPS da solo
+quando esistono `tls/server.crt` e `tls/server.key`:
+
+```bash
+chmod +x avvia.sh genera-certificato.sh
+./genera-certificato.sh      # CA locale + certificato del server
+./avvia.sh                   # HTTP + HTTPS
+```
+
+Poi apri `https://IP-DEL-SERVER:4559` e installa `tls/ca.crt` sui
+dispositivi. Con HTTPS i download non chiedono conferme a Chrome e la PWA
+si può installare. Su Windows la generazione richiede OpenSSL (Git for
+Windows o WSL): in alternativa la procedura manuale è in
+`GUIDA-COMPLETA.md`.
+
 Su Linux ARM64 (Raspberry Pi 4/5) `innoextract` non è incluso: installalo con il gestore pacchetti o usa la cartella `app` estratta da `install.dmg`. La guida completa spiega come.
 
 ## Cosa producono i due strumenti
@@ -107,6 +125,8 @@ LICENSE                 licenza MIT per i nostri programmi
 LICENSE-DOCS            licenza CC BY-NC-SA 4.0 per la documentazione
 THIRD-PARTY.md          innoextract (licenza ZLIB) e altre componenti
 SHA256SUMS              checksum dei binari e dei manifest
+genera-certificato.sh   CA locale e certificato per HTTPS
+avvia/                  launcher per Linux, macOS e Windows
 manifest/
   pdf-attesi.txt        i 4.576 nomi dei PDF attesi
   MD5SUMS-PDF           MD5 di ogni PDF
