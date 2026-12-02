@@ -94,7 +94,17 @@ li { margin: 5px 0; }
 .box b:first-child { display: block; margin-bottom: 4px; }
 
 .choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 16px 0; }
-.choice {
+
+.linkgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 14px 0 18px; }
+.linkcard {
+  display: block; padding: 14px 16px; text-decoration: none; color: var(--ink);
+  background: #fffdf9; border: 1.5px solid var(--line-strong); border-radius: 12px;
+  transition: .15s ease;
+}
+.linkcard:hover { border-color: var(--accent); background: #f6e9d6; transform: translateY(-1px); }
+.linkcard strong { display: block; color: var(--accent-dark); font-size: 15px; }
+.linkcard strong::after { content: " ↗"; font-size: 12px; }
+.linkcard span { display: block; margin-top: 2px; font-size: 12.5px; color: var(--muted); }.choice {
   text-align: left; font: inherit; color: var(--ink);
   background: #fffdf9; border: 1.5px solid var(--line-strong); border-radius: 12px;
   padding: 14px 15px; cursor: pointer; transition: .15s ease;
@@ -176,6 +186,7 @@ details p:last-child, details ul:last-child { margin-bottom: 0; }
 @media (max-width: 680px) {
   .card { padding: 20px; }
   .choices { grid-template-columns: 1fr; }
+  .linkgrid { grid-template-columns: 1fr; }
   .grid2 { grid-template-columns: 1fr; }
   .top .wrap { padding-top: 16px; padding-bottom: 16px; }
 }

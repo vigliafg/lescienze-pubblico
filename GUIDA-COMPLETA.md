@@ -345,7 +345,66 @@ Apri la porta nel firewall:
 sudo ufw allow 4557/tcp
 ```
 
-## 10. Note legali
+## 10. Rilettura AI (facoltativa)
+
+Il server funziona anche senza AI. La rilettura AI è un servizio esterno a pagamento: corregge gli errori OCR, aggiunge un aggiornamento con fonti e rigenera le figure originali del PDF. Parte solo quando la avvii da un articolo e mostra prima la stima dei costi.
+
+### 10.1 Account e credito
+
+1. Crea l'account: <https://openrouter.ai/sign-up> (Google, GitHub o email).
+2. Apri **Credits**: <https://openrouter.ai/settings/credits>.
+3. Aggiungi credito. L'acquisto minimo è **5 $**; consigliamo **10 $**, la soglia che sblocca anche 1.000 richieste al giorno ai modelli gratuiti. Con la commissione del 5,5% (minimo 0,80 $), 10 $ di credito costano **10,80 $**. Sono accettate carte, AliPay e USDC.
+
+### 10.2 Chiave API
+
+1. Apri **Keys**: <https://openrouter.ai/keys>.
+2. Premi **Create Key**, chiamala per esempio «Le Scienze» e, se disponibile, imposta un limite di spesa.
+3. Copia subito la chiave: viene mostrata una sola volta e inizia con `sk-or-v1-`.
+
+### 10.3 Inserire la chiave nel server
+
+1. Avvia il server e apri la pagina **AI** dal menu in alto, oppure vai a
+   `http://localhost:4557/#/ai` (con HTTPS: `https://IP-DEL-SERVER:4559/#/ai`).
+2. Nel campo **Inserisci la chiave OpenRouter** incolla la chiave.
+3. Premi **Verifica e salva**: il server la controlla con OpenRouter, mostra
+   credito e limite e la salva in `llm.key`, con permessi leggibili solo dal
+   servizio. Vale subito, senza riavvio.
+4. Se compare **Pronta** con la chiave mascherata e il credito, l'AI è attiva.
+   Per sostituirla o rimuoverla usa i pulsanti della stessa pagina.
+
+In alternativa, per un servizio o un'installazione manuale, crea il file
+`llm.key` accanto al server:
+
+```bash
+printf '%s' 'sk-or-v1-...' > llm.key
+chmod 600 llm.key
+```
+
+Se la chiave arriva da una variabile d'ambiente o da `llm.env`, la pagina la
+mostra come gestita dall'amministratore e non permette di sovrascriverla:
+modifica quel file e riavvia il server.
+
+### 10.4 Costi e controllo
+
+Prima di ogni rilettura compare la stima con modelli, ricerca web, figure e
+totale; puoi escludere l'aggiornamento o le figure per spendere meno. A fine
+lavorazione **Costo effettivo** mostra il costo reale riportato da OpenRouter.
+Un articolo lungo con tre figure costa in genere pochi centesimi di dollaro.
+Gli articoli già riletti restano in **«Altri articoli già tradotti»** e
+riaprirli è gratis.
+
+Spese e consumo: <https://openrouter.ai/activity>  
+Modelli e prezzi: <https://openrouter.ai/models>
+
+### 10.5 Sicurezza
+
+- La chiave è una password: non condividerla, non pubblicarla e non metterla
+  in screenshot.
+- Se la esponi, revocala da <https://openrouter.ai/keys> e creane una nuova.
+- Senza chiave il server non invia nulla all'esterno e resta sul percorso
+  gratuito.
+
+## 11. Note legali
 
 - La procedura è riservata a chi possiede legittimamente i due DVD originali.
 - L'archivio prodotto è per uso privato: non ridistribuirlo.

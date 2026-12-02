@@ -81,6 +81,27 @@ Windows o WSL): in alternativa la procedura manuale è in
 
 Su Linux ARM64 (Raspberry Pi 4/5) `innoextract` non è incluso: installalo con il gestore pacchetti o usa la cartella `app` estratta da `install.dmg`. La guida completa spiega come.
 
+## Rilettura AI (facoltativa, a pagamento)
+
+Il server funziona **senza AI**: ricerca, lettura, PDF ed export sono gratuiti. La rilettura AI corregge l'OCR, aggiunge un aggiornamento con fonti e rigenera le figure originali; parte solo se la avvii da un articolo, dopo la stima dei costi.
+
+1. **Crea l'account OpenRouter** — <https://openrouter.ai/sign-up>
+2. **Aggiungi credito** — <https://openrouter.ai/settings/credits>
+   L'acquisto minimo è 5 $; consigliamo **10 $**, la soglia che sblocca anche 1.000 richieste/giorno ai modelli gratuiti. Con la commissione del 5,5% (minimo 0,80 $), 10 $ di credito costano **10,80 $**.
+3. **Crea la chiave API** — <https://openrouter.ai/keys>
+   Copiala subito: viene mostrata una sola volta e inizia con `sk-or-v1-`.
+4. **Incollala nel server** — apri la pagina **AI** del server
+   (<http://localhost:4557/#/ai> oppure `https://IP-DEL-SERVER:4559/#/ai`),
+   incolla la chiave nel campo *Inserisci la chiave OpenRouter* e premi
+   **Verifica e salva**. La chiave viene salvata in `llm.key` sul server
+   (leggibile solo dal servizio) e vale subito, senza riavvio.
+5. **Controlla la spesa** — <https://openrouter.ai/activity>
+
+La chiave è una password: non condividerla e, se la esponi, revocala dalle
+Keys e creane una nuova. Per rimuoverla, usa **Rimuovi la chiave** nella
+pagina AI. La procedura illustrata è nella
+[guida guidata](https://vigliafg.github.io/lescienze-pubblico/), passo 9.
+
 ## Cosa producono i due strumenti
 
 ```

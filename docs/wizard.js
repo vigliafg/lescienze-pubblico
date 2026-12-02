@@ -124,6 +124,10 @@
     return `<div class="box ${kind}"><b>${title}</b>${body}</div>`;
   }
 
+  function linkCard(href, title, sub) {
+    return `<a class="linkcard" href="${href}" target="_blank" rel="noopener"><strong>${title}</strong><span>${sub}</span></a>`;
+  }
+
   function shellHelp() {
     const plat = p();
     if (!plat) return "";
@@ -158,6 +162,7 @@
     { title: "Unisci i PDF in una ISO", render: renderUnify },
     { title: "Avvia il server", render: renderStart },
     { title: "HTTPS e altri dispositivi", render: renderHTTPS },
+    { title: "Rilettura AI e chiave OpenRouter", render: renderAI },
     { title: "Problemi e checklist", render: renderHelp }
   ];
 
@@ -179,7 +184,7 @@
           ${ul([
             "connessione a Internet (solo per scaricare i programmi);",
             "permessi di amministratore, salvo installare <code class='inline'>innoextract</code> su macOS o Raspberry Pi;",
-            "una chiave API: la rilettura AI è opzionale e si attiva dopo."
+            "una chiave API: la rilettura AI è opzionale e si attiva dopo, con il passo 9."
           ])}
         </div>
       </div>
@@ -412,6 +417,80 @@
       ${box("bad", "Solo rete locale", "Non esporre il server direttamente su Internet: non ha autenticazione. Se ti serve da fuori casa usa una VPN (per esempio Tailscale) o configura utente, password e HTTPS.")}`;
   }
 
+  function renderAI() {
+    return `
+      <div class="step-kicker">Passo 9 di ${STEPS.length}</div>
+      <h2>Rilettura AI: chiave OpenRouter e credito</h2>
+      <p class="intro">Questa parte è <b>facoltativa</b>. Il server funziona già senza AI: ricerca, lettura, PDF ed export sono gratis. La rilettura AI corregge gli errori OCR, aggiunge un aggiornamento con fonti e rigenera le figure originali. È un servizio esterno <b>a pagamento</b> e parte solo se la avvii tu, dopo aver visto la stima dei costi.</p>
+
+      <div class="grid2">
+        <div class="box ok"><b>Con la chiave puoi</b>
+          ${ul([
+            "correggere accenti, spazi e parole incollate dall'OCR;",
+            "aggiungere un riquadro di aggiornamento con fonti verificate;",
+            "rigenerare le figure originali del PDF (solo edizione completa);",
+            "esportare la versione AI in HTML, Markdown e PDF."
+          ])}
+        </div>
+        <div class="box"><b>Senza chiave</b>
+          ${ul([
+            "tutto il resto continua a funzionare;",
+            "nessun testo lascia il tuo computer;",
+            "la pagina AI mostra «Non pronta» e non parte nessuna spesa."
+          ])}
+        </div>
+      </div>
+
+      <h3>1. Crea l'account OpenRouter</h3>
+      <p>OpenRouter è il servizio che dà accesso ai modelli AI. Puoi registrarti con Google, GitHub o email; non serve una carta per creare l'account.</p>
+      <div class="linkgrid">
+        ${linkCard("https://openrouter.ai/sign-up", "Crea l'account OpenRouter", "openrouter.ai/sign-up")}
+      </div>
+
+      <h3>2. Aggiungi almeno 10 $ di credito</h3>
+      <p>Dalla pagina <b>Credits</b> scegli l'importo e paga con carta, AliPay o USDC. L'acquisto minimo è <b>5 $</b>; questa guida consiglia <b>10 $</b>, la soglia che sblocca anche 1.000 richieste al giorno ai modelli gratuiti. Con la commissione del 5,5% (minimo 0,80 $), <b>10 $ di credito costano 10,80 $</b>.</p>
+      <div class="linkgrid">
+        ${linkCard("https://openrouter.ai/settings/credits", "Aggiungi credito", "openrouter.ai/settings/credits")}
+      </div>
+      <p class="small">I crediti non usati sono rimborsabili solo entro 24 ore dall'acquisto; la commissione non viene rimborsata. Puoi controllare la spesa in ogni momento dalla pagina Activity.</p>
+
+      <h3>3. Crea la chiave API</h3>
+      <p>Apri la pagina <b>Keys</b>, premi <b>Create Key</b> e chiamala per esempio «Le Scienze». Se te lo propone, imposta un limite di spesa per quella chiave. Copia subito la chiave: OpenRouter la mostra una sola volta. Inizia con <code class="inline">sk-or-v1-</code>.</p>
+      <div class="linkgrid">
+        ${linkCard("https://openrouter.ai/keys", "Crea la chiave API", "openrouter.ai/keys")}
+      </div>
+      ${box("warn", "La chiave è una password", "Non incollarla in chat, email o screenshot e non pubblicarla. Se pensi che sia stata esposta, revocala dalla pagina Keys e creane una nuova: il server smetterà subito di usarla.")}
+
+      <h3>4. Incolla la chiave nel server</h3>
+      <p>Apri la pagina <b>AI</b> del tuo server: è la voce <em>AI</em> nel menu in alto, oppure apri direttamente uno di questi indirizzi.</p>
+      ${cmd("http://localhost:4557/#/ai\nhttps://IP-DEL-SERVER:4559/#/ai")}
+      <p>Nella scheda <b>Rilettura AI</b> trovi il campo <em>Inserisci la chiave OpenRouter</em>: incolla la chiave e premi <b>Verifica e salva</b>. Il server la verifica con OpenRouter, mostra il credito disponibile e la salva nel file <code class="inline">llm.key</code> sul server, con permessi leggibili solo dal servizio. La chiave vale subito, senza riavviare, e non viene mai mostrata né scritta nei log.</p>
+      ${box("ok", "Cosa deve apparire", `Il pallino verde e la scritta <b>Pronta</b>, la chiave mascherata (per esempio <code class="inline">sk-or-v1-…a1b2</code>) e una riga tipo <b>Credito OpenRouter: usato 0,00 $ di 10,00 $</b>. Se compare un errore rosso, la chiave non è valida o non ha credito: controlla di aver copiato tutto e di aver completato il passo 2.`)}
+      <details>
+        <summary>Inserimento manuale (per amministratori)</summary>
+        <p>In alternativa puoi creare il file <code class="inline">llm.key</code> accanto al server. Il campo nella pagina AI serve proprio a evitare questo passaggio, ma è utile per un servizio systemd o per distribuire più istanze.</p>
+        ${cmd("printf '%s' 'sk-or-v1-...' > llm.key\nchmod 600 llm.key")}
+        <p class="small">Su Windows, con PowerShell: <code class="inline">Set-Content -Path llm.key -Value 'sk-or-v1-...' -NoNewline</code>. Se la chiave arriva da una variabile d'ambiente o da <code class="inline">llm.env</code>, la pagina la mostra come gestita dall'amministratore e non permette di sovrascriverla: modifica quel file e riavvia il server.</p>
+      </details>
+      <details>
+        <summary>Sostituire o rimuovere la chiave</summary>
+        <p>Dalla stessa pagina AI il campo diventa <b>Sostituisci la chiave</b>: incolla la nuova chiave e premi <b>Verifica e salva</b>. Oppure premi <b>Rimuovi la chiave</b>: la rilettura AI si disattiva subito, mentre il resto del server continua a funzionare. La chiave si può anche revocare dal sito OpenRouter: da quel momento ogni richiesta viene rifiutata.</p>
+      </details>
+
+      <h3>5. Fai la prima rilettura</h3>
+      <p>Apri un articolo e premi <b>Rilettura AI</b>. Prima di partire vedi la stima con i modelli, la ricerca web, le figure e il totale; puoi escludere l'aggiornamento web o le figure per spendere meno. Conferma e attendi: a fine lavoro il pulsante <b>Costo effettivo</b> mostra quanto hai speso davvero.</p>
+      <p>Un articolo lungo con tre figure costa in genere <b>pochi centesimi di dollaro</b>; la stima esatta compare sempre prima di ogni elaborazione. Gli articoli già riletti restano nella sezione <b>«Altri articoli già tradotti»</b> e riaprirli non costa nulla.</p>
+
+      <h3>6. Controlla la spesa</h3>
+      <div class="linkgrid">
+        ${linkCard("https://openrouter.ai/activity", "Attività e spese", "openrouter.ai/activity")}
+        ${linkCard("https://openrouter.ai/models", "Modelli e prezzi", "openrouter.ai/models")}
+        ${linkCard("https://openrouter.ai/settings/credits", "Credito residuo", "openrouter.ai/settings/credits")}
+        ${linkCard("https://openrouter.ai/docs", "Documentazione OpenRouter", "openrouter.ai/docs")}
+      </div>
+      <p class="small">Se non vuoi più usare l'AI, rimuovi la chiave dalla pagina AI: il server torna al percorso gratuito e nessun testo viene inviato all'esterno.</p>`;
+  }
+
   function renderHelp() {
     return `
       <div class="step-kicker">Passo 9 di ${STEPS.length}</div>
@@ -442,6 +521,18 @@
       <details><summary>Chrome chiede “Mantieni” a ogni download</summary>
         <p>È il comportamento dei siti HTTP. Attiva HTTPS come nel passo 8: dopo l'installazione della CA i download partono senza conferme.</p>
       </details>
+      <details><summary>La chiave OpenRouter viene rifiutata</summary>
+        <p>Controlla di aver copiato tutta la chiave (inizia con <code class="inline">sk-or-v1-</code>, senza spazi) e che sia ancora attiva nella pagina <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">Keys</a>. Se l'hai revocata, creane una nuova e inseriscila dalla pagina AI del server.</p>
+      </details>
+      <details><summary>“Credito insufficiente” o errore 402</summary>
+        <p>Il credito OpenRouter è finito. Aggiungi credito dalla pagina <a href="https://openrouter.ai/settings/credits" target="_blank" rel="noopener">Credits</a>; il server riprende a funzionare senza riavvio. La rilettura AI resta spenta finché non la avvii di nuovo.</p>
+      </details>
+      <details><summary>Il campo della chiave non è modificabile</summary>
+        <p>La chiave arriva da una variabile d'ambiente o da <code class="inline">llm.env</code>, quindi è gestita dall'amministratore. Modifica quel file e riavvia il server; in alternativa rimuovi la variabile e usa la pagina AI.</p>
+      </details>
+      <details><summary>La pagina AI dice «Non pronta»</summary>
+        <p>Manca la chiave oppure il server non ha un modello AI configurato. Inserisci la chiave dalla pagina AI; se il messaggio resta, controlla che il server sia stato avviato con i modelli previsti (nel pacchetto è già così).</p>
+      </details>
       <details><summary>Spazio insufficiente</summary>
         <p>Servono circa 10 GB liberi oltre alle due ISO: database (246 MB), copertine (8 MB) e ISO finale (8,5 GB). Libera spazio e riprova; se l'ISO è incompleta, cancellala e rilancia con <code class="inline">-forza</code>.</p>
       </details>
@@ -454,6 +545,7 @@
         <li>Il browser apre <code class="inline">http://localhost:4557</code>.</li>
         <li>I due PDF di prova (<code class="inline">/pdf/677</code> e <code class="inline">/pdf/4224</code>) si aprono.</li>
         <li>Da tablet o telefono funziona con l'indirizzo IP del server.</li>
+        <li>Se hai attivato l'AI, la pagina AI mostra <b>Pronta</b> e il credito residuo.</li>
       </ul>
 
       <div class="box"><b>Documentazione completa</b>
