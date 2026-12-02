@@ -1,0 +1,41 @@
+Le Scienze — programmi per il server
+
+Questa cartella contiene solo i programmi. I contenuti (PDF, database,
+copertine) si ricavano dai due DVD originali.
+
+CONTENUTO
+  lescienze / lescienze.exe          server
+  prepara-archivio                   crea data/library.db e copertine/
+  unifica-iso                        crea LESCIENZE_COMPLETO.iso
+  innoextract (dove presente)        estrae l'installer del DVD1
+  avvia.sh / avvia.command / avvia.bat   launcher del server
+  genera-certificato.sh             certificato HTTPS locale (facoltativo)
+  SHA256SUMS                        checksum dei file di questa cartella
+
+PROCEDURA RAPIDA
+  1. Metti in questa cartella LESCIENZE1.iso e LESCIENZE2.iso.
+  2. Crea database e copertine:
+       Windows:        .\prepara-archivio.exe LESCIENZE1.iso LESCIENZE2.iso
+       macOS/Linux:    ./prepara-archivio LESCIENZE1.iso LESCIENZE2.iso
+  3. Unisci i PDF:
+       Windows:        .\unifica-iso.exe LESCIENZE1.iso LESCIENZE2.iso LESCIENZE_COMPLETO.iso
+       macOS/Linux:    ./unifica-iso LESCIENZE1.iso LESCIENZE2.iso LESCIENZE_COMPLETO.iso
+  4. Avvia il server:
+       Windows:        .\avvia.bat
+       macOS:          ./avvia.command
+       Linux:          ./avvia.sh
+  5. Apri http://localhost:4557
+
+HTTPS (facoltativo, consigliato)
+  Esegui ./genera-certificato.sh una volta, poi riavvia il launcher:
+  avvia anche HTTPS su https://IP-DEL-SERVER:4559. Su Windows serve
+  Git Bash (OpenSSL). Installa tls/ca.crt sui dispositivi.
+
+GUIDA GUIDATA ILLUSTRATA
+  https://vigliafg.github.io/lescienze-pubblico/
+
+GUIDA COMPLETA, PROBLEMI E NOTE TECNICHE
+  https://github.com/vigliafg/lescienze-pubblico
+
+Uso privato: usa questa procedura solo se possiedi i DVD originali.
+Non ridistribuire l'archivio che ottieni.

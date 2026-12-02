@@ -4,6 +4,8 @@ Questo repository contiene la documentazione e i programmi per usare i **due DVD
 
 Il repository **non contiene** PDF, database, copertine o ISO. Contiene solo programmi e istruzioni. I contenuti restano nei DVD dell'utente.
 
+> **Non sai da dove iniziare?** Segui la [**procedura guidata passo passo**](https://vigliafg.github.io/lescienze-pubblico/): scegli il tuo sistema, scarica il pacchetto giusto e segui le istruzioni con i comandi già pronti.
+
 ## Cosa NON contiene questo repository
 
 - i PDF degli articoli;

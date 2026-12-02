@@ -9,6 +9,8 @@
 #   EXTRA_NAMES="lescienze.local" ./genera-certificato.sh
 #
 # Serve OpenSSL 1.1.1 o successivo (presente su Linux e macOS).
+# Su Windows si esegue da Git Bash; se l'IP non viene rilevato:
+#   EXTRA_IPS="192.168.1.50" ./genera-certificato.sh
 set -eu
 
 cd "$(dirname "$0")"
@@ -44,6 +46,8 @@ if command -v ipconfig >/dev/null 2>&1; then
   for iface in en0 en1 en2; do
     ipconfig getifaddr "$iface" 2>/dev/null >> "$IPS" || true
   done
+  # Windows (Git Bash): "IPv4 Address" / "Indirizzo IPv4".
+  ipconfig 2>/dev/null | tr -d '\r' | awk -F': ' '/IPv4/ {print $2}' | awk '{print $1}' >> "$IPS" || true
 fi
 if command -v ip >/dev/null 2>&1; then
   ip -4 -o addr show scope global 2>/dev/null | awk '{print $4}' | cut -d/ -f1 >> "$IPS" || true
