@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const RELEASE = "v0.1.2";
+  const RELEASE = "v0.1.3";
   const DOWNLOAD = "https://github.com/vigliafg/lescienze-pubblico/releases/download/" + RELEASE + "/";
   const REPO = "https://github.com/vigliafg/lescienze-pubblico";
   const GUIDE = REPO + "/blob/main/GUIDA-COMPLETA.md";
